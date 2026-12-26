@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nour — Verify code (OTP)</title>
+<meta name="description" content="6-digit verification code screen with resend timer. Demo UI, no real data.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/otp.css">
+</head>
+<body>
+
+<div class="demo-bar" dir="rtl" lang="ar">
+  <span class="dot" aria-hidden="true"></span>
+  واجهة تجريبية — متدخلش بيانات حقيقية
+</div>
+
+<main class="page">
+  <div class="topbar">
+    <a class="back" href="index.html">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      Back
+    </a>
+    <span class="brand"><span class="mark" aria-hidden="true"></span>nour</span>
+  </div>
+
+  <div class="card">
+    <div class="form-view">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3.5" y="10.5" width="17" height="10" rx="2.5"/><path d="M7.5 10.5V7a4.5 4.5 0 0 1 9 0v3.5"/>
+        </svg>
+      </div>
+
+      <h1>Enter your 6-digit code</h1>
+      <p class="sub">We sent a code to <b>+20 1•• ••• 2607</b>. It expires in 10 minutes.</p>
+
+      <form id="form" novalidate>
+        <div class="code" id="code" dir="ltr">
+          <input inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit 1" autofocus>
+          <input inputmode="numeric" maxlength="1" aria-label="Digit 2">
+          <input inputmode="numeric" maxlength="1" aria-label="Digit 3">
+          <input inputmode="numeric" maxlength="1" aria-label="Digit 4">
+          <input inputmode="numeric" maxlength="1" aria-label="Digit 5">
+          <input inputmode="numeric" maxlength="1" aria-label="Digit 6">
+        </div>
+
+        <p class="helper" id="helper">Demo screen. Any 6 digits will pass.</p>
+
+        <div class="resend">
+          <span class="timer" id="timer">Resend code in 0:59</span>
+          <button type="button" id="resend">Resend code</button>
+        </div>
+
+        <button class="btn" type="submit" id="submit" disabled>Verify code</button>
+      </form>
+
+      <p class="foot">Wrong number? <a href="#" onclick="return false">Use another phone</a></p>
+    </div>
+
+    <div class="done">
+      <div class="tick">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 12.5l5 5L20 6.5"/>
+        </svg>
+      </div>
+      <h2>Verified</h2>
+      <p>That’s the flow — in a real app you’d land in your account now.<br>Nothing was sent or stored here.</p>
+      <button class="ghost" id="again" type="button">Start over</button>
+    </div>
+  </div>
+
+  <p class="note">Concept 03 / OTP verification · plain HTML, CSS and JavaScript.</p>
+</main>
+
+<script src="assets/otp.js"></script>
+</body>
+</html>

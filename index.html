@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nour — 3 login & signup UI concepts</title>
+<meta name="description" content="Three responsive login and signup screens built with plain HTML, CSS and JavaScript.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/gallery.css">
+</head>
+<body>
+
+<div class="top">
+  <div class="inner">
+    <span class="brand"><span class="mark" aria-hidden="true"></span>nour<span style="color:#98a1b0;font-weight:500">/ui</span></span>
+    <span class="chip"><span class="dot" aria-hidden="true"></span>واجهة تجريبية — متدخلش بيانات حقيقية</span>
+  </div>
+</div>
+
+<header class="hero">
+  <p class="eyebrow">Auth UI kit · 2026</p>
+  <h1>Three takes on the same login flow. <span>One folder, no dependencies.</span></h1>
+  <p class="lede">
+    Sign in, sign up and verify a code. Built with plain HTML, CSS and JavaScript.
+    Responsive down to 360px, keyboard and screen-reader friendly.
+    <span class="ar">٣ واجهات تسجيل دخول وإنشاء حساب · HTML و CSS و JS بس، من غير أي مكتبات.</span>
+  </p>
+</header>
+
+<section class="grid">
+
+  <article class="card">
+    <div class="frame">
+      <span class="tag">01 · MINIMAL</span>
+      <iframe src="minimal.html" title="Minimal sign-in preview" loading="lazy" tabindex="-1"></iframe>
+    </div>
+    <div class="body">
+      <h2>Minimal light</h2>
+      <p>White canvas, one column, generous spacing. Nothing competes with the form, so the eye goes straight to the fields.</p>
+      <div class="tags"><span>Sign in</span><span>Light</span><span>Form-first</span></div>
+      <a class="open" href="minimal.html">Open page
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="frame">
+      <span class="tag">02 · SPLIT</span>
+      <iframe src="split.html" title="Split screen sign-up preview" loading="lazy" tabindex="-1"></iframe>
+    </div>
+    <div class="body">
+      <h2>Split screen</h2>
+      <p>Half brand story, half form. The visual panel carries the mood on desktop and folds into a compact header on mobile.</p>
+      <div class="tags"><span>Sign up</span><span>Brand panel</span><span>Social login</span></div>
+      <a class="open" href="split.html">Open page
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="frame">
+      <span class="tag">03 · OTP</span>
+      <iframe src="otp.html" title="OTP verification preview" loading="lazy" tabindex="-1"></iframe>
+    </div>
+    <div class="body">
+      <h2>OTP verification</h2>
+      <p>Six boxes that advance as you type, paste support, a resend countdown and a real success state. Any 6 digits pass.</p>
+      <div class="tags"><span>Verify</span><span>Auto-advance</span><span>Timer</span></div>
+      <a class="open" href="otp.html">Open page
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </article>
+
+</section>
+
+<section class="notes">
+  <div class="box">
+    <div>
+      <h3>Plain stack</h3>
+      <p>No frameworks, no CDNs, no build step. Open any file straight from the folder.</p>
+    </div>
+    <div>
+      <h3>Responsive</h3>
+      <p>Checked at 360, 390, 768 and 1440 pixels wide. Nothing overlaps or gets cut.</p>
+    </div>
+    <div>
+      <h3>Demo only</h3>
+      <p>Every screen is a design demo. No backend, no storage, no real accounts.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="inner">
+    <span>© 2026 Nour · auth UI concepts</span>
+    <span>HTML · CSS · JavaScript</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var frames = document.querySelectorAll('.frame');
+  function fit() {
+    frames.forEach(function (f) {
+      var w = f.clientWidth || 1;
+      f.style.setProperty('--s', (w / 1280).toFixed(4));
+    });
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(fit);
+    frames.forEach(function (f) { ro.observe(f); });
+  }
+  fit();
+})();
+</script>
+</body>
+</html>

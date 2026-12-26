@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nour — Sign in (Minimal)</title>
+<meta name="description" content="Minimal light sign-in screen. Demo UI, no real data.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/minimal.css">
+</head>
+<body>
+
+<div class="demo-bar" dir="rtl" lang="ar">
+  <span class="dot" aria-hidden="true"></span>
+  واجهة تجريبية — متدخلش بيانات حقيقية
+</div>
+
+<main class="page">
+  <div class="shell">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="name">nour</span>
+    </div>
+
+    <h1>Welcome back</h1>
+    <p class="sub">Sign in to pick up where you left off.</p>
+
+    <form id="form" novalidate>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="you@example.com" autocomplete="off" required>
+      </div>
+
+      <div class="field">
+        <label for="pw">Password</label>
+        <div class="pw">
+          <input id="pw" type="password" placeholder="At least 8 characters" autocomplete="off" required>
+          <button type="button" id="toggle" aria-label="Show password">Show</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <label class="check"><input type="checkbox"> Remember me</label>
+        <a class="link" href="#" onclick="return false">Forgot password?</a>
+      </div>
+
+      <button class="btn" type="submit">Sign in</button>
+    </form>
+
+    <div class="alt">New here?&nbsp;<a href="#" onclick="return false">Create an account</a></div>
+
+    <p class="fine">
+      This screen is a design demo. Nothing is sent or stored. Please don't type real credentials.
+    </p>
+    <p class="foot">© 2026 Nour · UI concept 01 · Minimal</p>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var pw = document.getElementById('pw');
+  var toggle = document.getElementById('toggle');
+  toggle.addEventListener('click', function(){
+    var show = pw.type === 'password';
+    pw.type = show ? 'text' : 'password';
+    toggle.textContent = show ? 'Hide' : 'Show';
+    toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  });
+
+  var toast = document.getElementById('toast');
+  var t;
+  function say(msg){
+    toast.textContent = msg;
+    toast.classList.add('on');
+    clearTimeout(t);
+    t = setTimeout(function(){ toast.classList.remove('on'); }, 2600);
+  }
+
+  document.getElementById('form').addEventListener('submit', function(e){
+    e.preventDefault();
+    say('Demo only — nothing was submitted.');
+  });
+})();
+</script>
+</body>
+</html>

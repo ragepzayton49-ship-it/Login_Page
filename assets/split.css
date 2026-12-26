@@ -1,0 +1,125 @@
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --ink:#14142b; --muted:#6c6c85; --line:#e4e4ee; --accent:#4b3fd4; --accent-dk:#3a30b8;
+  --panel-a:#191a3a; --panel-b:#3a2f78;
+}
+html,body{margin:0}
+body{
+  color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased; font-size:16px; line-height:1.5; background:#f6f6fa;
+}
+a{color:inherit}
+.demo-bar{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  background:#fff8e6; border-bottom:1px solid #f1e2b6; color:#7a5a00;
+  font-size:13px; font-weight:600; padding:11px 16px; text-align:center;
+}
+.demo-bar .dot{width:7px;height:7px;border-radius:50%;background:#e0a800;flex:0 0 auto}
+
+.wrap{display:grid; grid-template-columns:1.02fr .98fr; min-height:calc(100vh - 45px)}
+
+/* ---------- visual panel ---------- */
+.panel{
+  position:relative; overflow:hidden; color:#fff; padding:44px 52px;
+  display:flex; flex-direction:column; justify-content:space-between;
+  background:radial-gradient(120% 90% at 15% 0%, #4b3fa8 0%, var(--panel-b) 42%, var(--panel-a) 100%);
+}
+.panel .glow{position:absolute; border-radius:50%; filter:blur(60px); opacity:.55; pointer-events:none}
+.g1{width:460px;height:460px; right:-140px; top:-110px; background:#6f5bd8; opacity:.45}
+.g2{width:320px;height:320px; left:-130px; bottom:-140px; background:#2ec4b6; opacity:.22}
+.ring{position:absolute; border:1px solid rgba(255,255,255,.14); border-radius:50%}
+
+.brand{display:flex; align-items:center; gap:10px; position:relative; z-index:2}
+.brand .mark{width:26px;height:26px;border-radius:8px;background:#fff; position:relative}
+.brand .mark::after{content:"";position:absolute;inset:8px 8px auto 8px;height:3px;border-radius:2px;background:var(--panel-a)}
+.brand .mark::before{content:"";position:absolute;inset:auto 8px 8px 8px;height:3px;border-radius:2px;background:var(--panel-a);opacity:.55}
+.brand .name{font-weight:650; letter-spacing:-.02em; font-size:17px}
+
+.pitch{position:relative; z-index:2; max-width:430px; margin:auto 0}
+.pitch h2{margin:0 0 16px; font-size:38px; line-height:1.12; letter-spacing:-.03em; font-weight:640}
+.pitch h2 em{font-style:normal; color:#a99bff}
+.pitch p{margin:0; color:rgba(255,255,255,.74); font-size:15.5px; max-width:360px}
+
+.quote{
+  position:relative; z-index:2; display:flex; gap:14px; align-items:flex-start;
+  background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(8px); border-radius:14px; padding:16px 18px; max-width:430px;
+}
+.quote .av{width:36px;height:36px;border-radius:50%;flex:0 0 auto;
+  background:linear-gradient(135deg,#ffb86b,#ff7a59); display:grid; place-items:center;
+  font-weight:700; font-size:13px; color:#3a1d0e}
+.quote p{margin:0; font-size:13.5px; line-height:1.55; color:rgba(255,255,255,.9)}
+.quote span{display:block; margin-top:6px; font-size:12px; color:rgba(255,255,255,.6)}
+
+.dots{position:relative; z-index:2; display:flex; gap:7px; margin-top:20px}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.32)}
+.dots i:first-child{background:#fff; width:22px; border-radius:4px}
+
+/* ---------- form side ---------- */
+.form-side{display:flex; align-items:center; justify-content:center; padding:48px 40px}
+.card{width:100%; max-width:444px}
+h1{margin:0 0 6px; font-size:29px; letter-spacing:-.028em; font-weight:640}
+.sub{margin:0 0 26px; color:var(--muted); font-size:14.5px}
+
+.social{
+  display:flex; align-items:center; justify-content:center; gap:10px; width:100%; height:48px;
+  background:#fff; border:1px solid var(--line); border-radius:11px; font:inherit; font-size:14.5px;
+  font-weight:600; color:var(--ink); cursor:pointer; transition:.15s;
+}
+.social:hover{border-color:#c9c9dd; box-shadow:0 2px 10px rgba(20,20,43,.06)}
+.social svg{width:18px;height:18px}
+
+.sep{display:flex; align-items:center; gap:12px; margin:22px 0; color:#9a9ab0; font-size:12.5px}
+.sep::before,.sep::after{content:""; height:1px; background:var(--line); flex:1}
+
+.field{margin-bottom:15px}
+label{display:block; font-size:12.5px; font-weight:600; margin-bottom:6px; color:#3d3d57; letter-spacing:.01em}
+input[type=text],input[type=email],input[type=password]{
+  width:100%; height:47px; padding:0 14px; font:inherit; color:var(--ink); background:#fff;
+  border:1px solid var(--line); border-radius:11px; outline:none; transition:.15s;
+}
+input::placeholder{color:#a9a9bd}
+input:focus{border-color:var(--accent); box-shadow:0 0 0 3.5px rgba(75,63,212,.13)}
+.pw{position:relative}
+.pw input{padding-right:64px}
+.pw button{position:absolute; right:6px; top:6px; height:35px; padding:0 10px; border:0; background:transparent;
+  color:var(--muted); font:inherit; font-size:12.5px; font-weight:600; border-radius:8px; cursor:pointer}
+.pw button:hover{background:#f2f2f8; color:var(--ink)}
+
+.terms{display:flex; gap:10px; align-items:flex-start; margin:18px 0 20px; font-size:12.8px; color:var(--muted); line-height:1.5}
+.terms input{margin:2px 0 0; width:16px; height:16px; accent-color:var(--accent); flex:0 0 auto}
+.terms a{color:var(--accent); text-decoration:none; font-weight:600}
+
+.btn{
+  width:100%; height:50px; border:0; border-radius:11px; cursor:pointer;
+  background:var(--accent); color:#fff; font:inherit; font-weight:650; font-size:15px;
+  transition:.15s; box-shadow:0 6px 18px rgba(75,63,212,.24);
+}
+.btn:hover{background:var(--accent-dk); box-shadow:0 8px 22px rgba(75,63,212,.3)}
+.btn:active{transform:translateY(1px)}
+
+.alt{margin-top:22px; text-align:center; font-size:13.5px; color:var(--muted)}
+.alt a{color:var(--accent); font-weight:650; text-decoration:none}
+.fine{margin-top:26px; font-size:11.5px; color:#a0a0b4; text-align:center}
+
+.toast{position:fixed; left:50%; bottom:24px; transform:translate(-50%,16px); background:#14142b; color:#fff;
+  font-size:13.5px; padding:11px 16px; border-radius:10px; opacity:0; pointer-events:none; transition:.2s;
+  max-width:calc(100% - 32px); text-align:center}
+.toast.on{opacity:1; transform:translate(-50%,0)}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr}
+  .panel{padding:26px 24px 30px; min-height:auto; gap:22px}
+  .pitch{margin:14px 0 0; max-width:none}
+  .pitch h2{font-size:26px; margin-bottom:8px}
+  .pitch p{font-size:14px; max-width:none}
+  .quote,.dots{display:none}
+  .form-side{padding:30px 22px 44px; align-items:flex-start}
+  .card{max-width:440px; margin:0 auto}
+  h1{font-size:25px}
+}
+@media (max-width:420px){
+  .pitch h2{font-size:23px}
+  .pitch p{font-size:13.5px}
+}
