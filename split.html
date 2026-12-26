@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nour — Create account (Split screen)</title>
+<meta name="description" content="Split screen sign-up screen. Demo UI, no real data.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/split.css">
+</head>
+<body>
+
+<div class="demo-bar" dir="rtl" lang="ar">
+  <span class="dot" aria-hidden="true"></span>
+  واجهة تجريبية — متدخلش بيانات حقيقية
+</div>
+
+<div class="wrap">
+
+  <section class="panel">
+    <span class="glow g1"></span><span class="glow g2"></span>
+    <span class="ring" style="width:520px;height:520px;right:-190px;top:-140px"></span>
+    <span class="ring" style="width:300px;height:300px;left:-120px;bottom:-90px"></span>
+
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="name">nour</span>
+    </div>
+
+    <div class="pitch">
+      <h2>One workspace for the work that <em>actually</em> matters.</h2>
+      <p>Plan, write and ship in the same place. Free for small teams, no card required.</p>
+    </div>
+
+    <div>
+      <div class="quote">
+        <span class="av">MA</span>
+        <p>"We moved our whole planning flow here in an afternoon. Nobody asked for the old tool back."
+          <span>Mariam A., product lead, 12-person team</span>
+        </p>
+      </div>
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section class="form-side">
+    <div class="card">
+      <h1>Create your account</h1>
+      <p class="sub">Start free. Upgrade whenever you need to.</p>
+
+      <button class="social" type="button" id="google">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.7v3h3.9c2.3-2.1 3.5-5.2 3.5-8.9Z"/>
+          <path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-3a7.2 7.2 0 0 1-10.7-3.8H1.3v3.1A12 12 0 0 0 12 24Z"/>
+          <path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8l4-3.1Z"/>
+          <path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1A7.2 7.2 0 0 1 12 4.8Z"/>
+        </svg>
+        Continue with Google
+      </button>
+
+      <div class="sep">or sign up with email</div>
+
+      <form id="form" novalidate>
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" type="text" placeholder="Ragab Zayton" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="email">Work email</label>
+          <input id="email" type="email" placeholder="you@company.com" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="pw">Password</label>
+          <div class="pw">
+            <input id="pw" type="password" placeholder="8+ characters, 1 number" autocomplete="off">
+            <button type="button" id="toggle" aria-label="Show password">Show</button>
+          </div>
+        </div>
+
+        <label class="terms">
+          <input type="checkbox">
+          <span>I agree to the <a href="#" onclick="return false">Terms</a> and <a href="#" onclick="return false">Privacy Policy</a>.</span>
+        </label>
+
+        <button class="btn" type="submit">Create account</button>
+      </form>
+
+      <div class="alt">Already have an account? <a href="#" onclick="return false">Sign in</a></div>
+      <p class="fine">Design demo. No account is created and nothing is stored.</p>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var pw = document.getElementById('pw'), toggle = document.getElementById('toggle');
+  toggle.addEventListener('click', function(){
+    var show = pw.type === 'password';
+    pw.type = show ? 'text' : 'password';
+    toggle.textContent = show ? 'Hide' : 'Show';
+  });
+
+  var toast = document.getElementById('toast'), t;
+  function say(m){ toast.textContent = m; toast.classList.add('on'); clearTimeout(t);
+    t = setTimeout(function(){ toast.classList.remove('on'); }, 2600); }
+
+  document.getElementById('form').addEventListener('submit', function(e){
+    e.preventDefault(); say('Demo only — no account was created.');
+  });
+  document.getElementById('google').addEventListener('click', function(){
+    say('Demo only — social sign-in is not wired up.');
+  });
+})();
+</script>
+</body>
+</html>
